@@ -1080,7 +1080,40 @@
       c.bezierCurveTo(x + s * 0.8, y - s * 1.4, x + s * 1.8, y - s * 0.3, x, y + s * 0.8); c.fill();
     }
 
-    if (kind === 'friend'){
+    if (kind === 'friend' && variant === 6){
+      /* 妹妹：与家人同一套圆润身形，双马尾、个头更小，手里捧一个礼物盒 */
+      var bc6 = '#f5cfdd';
+      /* 一只手举起挥手，一只手托着礼物 */
+      stroke([[48,174],[29,139],[25,106]], 26, bc6);
+      stroke([[111,174],[135,196]], 26, bc6);
+      /* 腿 */
+      ell(56, 289, 25, 42, bc6); ell(104, 289, 25, 42, bc6);
+      /* 身体 */
+      ell(80, 215, 47, 78, bc6);
+      ell(80, 221, 29, 46, '#fff3f8');
+      /* 兔耳，比大人小一号 */
+      ell(46, 45, 16, 17, bc6); ell(114, 45, 16, 17, bc6);
+      ell(46, 45, 8, 9, '#f2bccf'); ell(114, 45, 8, 9, '#f2bccf');
+      /* 头 */
+      ell(80, 86, 46, 43, bc6);
+      ell(80, 100, 24, 18, '#fdeee4');
+      /* 眼睛比大人圆，脸颊带粉 */
+      ell(65, 80, 4.2, 5.2, '#6a5160'); ell(95, 80, 4.2, 5.2, '#6a5160');
+      ell(63.6, 78, 1.4, 1.6, '#fffaf4'); ell(93.6, 78, 1.4, 1.6, '#fffaf4');
+      ell(80, 93, 4.6, 3.6, '#8a6b7b');
+      ell(58, 95, 6.5, 4.5, '#f7b6ca'); ell(102, 95, 6.5, 4.5, '#f7b6ca');
+      /* 双马尾：垂在头两侧，画在头之后才露出来 */
+      ell(22, 106, 13, 25, bc6); ell(21, 129, 10, 9, '#eeb3c8');
+      ell(138, 106, 13, 25, bc6); ell(139, 129, 10, 9, '#eeb3c8');
+      /* 马尾根的小蝴蝶结 */
+      bow(24, 84, 5.5, '#ffc4dc'); bow(136, 84, 5.5, '#ffc4dc');
+      /* 抱在胸前的礼物盒 */
+      round(58, 196, 44, 34, 6, '#9fd6ee');
+      round(76, 196, 8, 34, 3, '#fff3da');
+      round(58, 209, 44, 8, 3, '#fff3da');
+      bow(80, 193, 7, '#ffc4dc');
+      heart(80, 246, 6, '#f7a9c3');
+        } else if (kind === 'friend'){
       var cols = ['#e2dce9', '#eadfd2', '#d6e0ef', '#e8d5e5', '#ddd8e9', '#ead9df'];
       var bc = cols[variant % cols.length];
       /* 手臂姿势各不相同：挥手、抱心、张开、伸手加冕 */
@@ -1332,7 +1365,7 @@
 
     spriteP = makeParticles('princess', 0);
     spriteF = [];
-    for (var sf = 0; sf < 6; sf++) spriteF.push(makeParticles('friend', sf));
+    for (var sf = 0; sf < 7; sf++) spriteF.push(makeParticles('friend', sf));
     cakeP = makeParticles('cake', 0);
     crownP = makeParticles('crown', 0);
 
@@ -1347,7 +1380,9 @@
       { fx: 0.775, top: 0.556, height: 0.235, variant: 3, a: 1.00,
         role: '小儿子苏成', line: '礼物是我挑的', bless: '老爸，生日快乐', col: '#8fe3c8', rgb: '143,227,200', sparked: false },
       { fx: 0.262, top: 0.560, height: 0.235, variant: 4, a: 1.00,
-        role: '大儿子唐俊', line: '爸，这杯我敬你', bless: '爸，生日快乐', col: '#9bc7ff', rgb: '155,199,255', sparked: false }
+        role: '大儿子唐俊', line: '爸，这杯我敬你', bless: '爸，生日快乐', col: '#9bc7ff', rgb: '155,199,255', sparked: false },
+      { fx: 0.335, top: 0.588, height: 0.176, variant: 6, a: 1.00,
+        role: '妹妹', line: '哥，生日快乐！', bless: '哥，生日快乐', col: '#ffd0e2', rgb: '255,208,226', sparked: false }
     ];
 
     bokeh = [];
